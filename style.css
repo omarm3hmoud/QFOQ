@@ -62,7 +62,6 @@ body {
   -webkit-filter: blur(3px);
   transform: scale(1.05); /* prevent blur edge whitespace */
   box-shadow: 0 0 100px rgba(200, 163, 122, 0.1) inset;
-  border-radius: 50%;
 }
 
 /* Dark overlay on the image for readability */
