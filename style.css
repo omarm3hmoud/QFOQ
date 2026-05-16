@@ -1,0 +1,686 @@
+/* ═══════════════════════════════════════════════════════════════
+   OFOQ COFFEE — Contact Links Page
+   Premium Gold & Coffee Design with Hero Background
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Brand Tokens ── */
+:root {
+  --gold: #C8A37A;
+  --gold-light: #D4B68D;
+  --gold-dark: #A8865E;
+  --brown: #2A1A14;
+  --brown-light: #4B2E22;
+  --caramel: #A06A43;
+  --cream: #EDE3D6;
+  --beige: #F5EDE3;
+  --shadow-deep: #1A0F0B;
+  --shadow-soft: #3A241F;
+
+  --card-bg: rgba(42, 26, 20, 0.55);
+  --card-border: rgba(200, 163, 122, 0.2);
+  --card-hover-border: rgba(200, 163, 122, 0.55);
+
+  --font-display: 'Playfair Display', serif;
+  --font-arabic: 'Noto Kufi Arabic', sans-serif;
+
+  --radius: 16px;
+  --radius-sm: 12px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-arabic);
+  background: var(--brown);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════
+   BACKGROUND IMAGE — Blurred Hero
+   ═══════════════════════════════════════ */
+
+.bg-image {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('heroSeen.png') center center / cover no-repeat;
+  filter: blur(3px);
+  -webkit-filter: blur(3px);
+  transform: scale(1.05); /* prevent blur edge whitespace */
+  box-shadow: 0 0 100px rgba(200, 163, 122, 0.1) inset;
+  border-radius: 50%;
+}
+
+/* Dark overlay on the image for readability */
+.bg-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(180deg, 
+      rgba(26, 15, 11, 0.45) 0%, 
+      rgba(42, 26, 20, 0.55) 40%,
+      rgba(26, 15, 11, 0.7) 100%
+    );
+}
+
+/* ═══════════════════════════════════════
+   SUNLIGHT GLOW — Left Side
+   ═══════════════════════════════════════ */
+
+.sun-glow {
+  position: fixed;
+  top: -10%;
+  left: -15%;
+  width: 60vw;
+  height: 70vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 200, 100, 0.18) 0%,
+    rgba(255, 180, 80, 0.1) 25%,
+    rgba(200, 163, 122, 0.05) 50%,
+    transparent 70%
+  );
+  z-index: 1;
+  pointer-events: none;
+  animation: sunPulse 6s ease-in-out infinite;
+}
+
+.sun-rays {
+  position: fixed;
+  top: 5%;
+  left: -5%;
+  width: 40vw;
+  height: 50vh;
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    rgba(255, 220, 130, 0.12) 0%,
+    rgba(255, 200, 100, 0.06) 30%,
+    transparent 60%
+  );
+  z-index: 1;
+  pointer-events: none;
+  animation: sunPulse 8s ease-in-out 2s infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ── Floating Particles ── */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(200, 163, 122, 0.25);
+  animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ── Container ── */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 40px 18px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════
+   BRAND HEADER — Logo Image
+   ═══════════════════════════════════════ */
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeSlideUp 0.8s ease-out;
+}
+
+.logo-wrapper {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 14px;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(200, 163, 122, 0.4);
+  box-shadow:
+    0 0 30px rgba(200, 163, 122, 0.2),
+    0 0 60px rgba(200, 163, 122, 0.08);
+}
+
+/* Soft glow behind the logo */
+.logo-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 163, 122, 0.2) 0%,
+    transparent 70%
+  );
+  z-index: -1;
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% { opacity: 0.5; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 4px 20px rgba(200, 163, 122, 0.3));
+}
+
+/* Ornament divider */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+  width: 120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.4;
+}
+
+.divider-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.5;
+}
+
+.brand-tagline {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gold-light);
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════
+   LINK CARDS
+   ═══════════════════════════════════════ */
+
+.links-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--cream);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cardAppear 0.6s ease-out forwards;
+}
+
+.link-card:nth-child(1) { animation-delay: 0.15s; }
+.link-card:nth-child(2) { animation-delay: 0.25s; }
+.link-card:nth-child(3) { animation-delay: 0.35s; }
+.link-card:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes cardAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shine effect on hover */
+.link-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(200, 163, 122, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.link-card:hover::before {
+  left: 100%;
+}
+
+.link-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: var(--card-hover-border);
+  background: rgba(42, 26, 20, 0.7);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(200, 163, 122, 0.15),
+    inset 0 1px 0 rgba(200, 163, 122, 0.1);
+}
+
+.link-card:active {
+  transform: scale(0.98);
+}
+
+/* Card icon */
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.link-card:hover .card-icon {
+  transform: scale(1.1);
+}
+
+.card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* WhatsApp card icon */
+.whatsapp .card-icon {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+/* Call card icon */
+.call .card-icon {
+  background: linear-gradient(135deg, var(--gold), var(--caramel));
+  color: var(--brown);
+  box-shadow: 0 4px 15px rgba(200, 163, 122, 0.3);
+}
+
+/* Email card icon */
+.email .card-icon {
+  background: linear-gradient(135deg, var(--brown-light), var(--shadow-soft));
+  color: var(--gold);
+  box-shadow: 0 4px 15px rgba(75, 46, 34, 0.3);
+  border: 1px solid rgba(200, 163, 122, 0.2);
+}
+
+/* Card content */
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Arrow */
+.card-arrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--gold);
+  opacity: 0.4;
+  transition: all 0.3s ease;
+  transform: rotate(180deg); /* RTL flip */
+}
+
+.link-card:hover .card-arrow {
+  opacity: 1;
+  transform: rotate(180deg) translateX(3px);
+}
+
+.card-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ═══════════════════════════════════════
+   SECTION DIVIDER
+   ═══════════════════════════════════════ */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 6px;
+  opacity: 0;
+  animation: cardAppear 0.6s ease-out 0.55s forwards;
+}
+
+.section-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 163, 122, 0.25), transparent);
+}
+
+.section-divider-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════
+   SOCIAL GRID
+   ═══════════════════════════════════════ */
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  width: 100%;
+  opacity: 0;
+  animation: cardAppear 0.6s ease-out 0.65s forwards;
+}
+
+.social-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--cream);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+}
+
+.social-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-hover-border);
+  background: rgba(42, 26, 20, 0.7);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(200, 163, 122, 0.15),
+    inset 0 1px 0 rgba(200, 163, 122, 0.1);
+}
+
+.social-card:active {
+  transform: scale(0.95);
+}
+
+.social-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.social-card:hover .social-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.social-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Instagram gradient */
+.instagram .social-icon {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: white;
+  box-shadow: 0 4px 15px rgba(225, 48, 108, 0.3);
+}
+
+/* Facebook */
+.facebook .social-icon {
+  background: linear-gradient(135deg, #1877F2, #0C5DC7);
+  color: white;
+  box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+}
+
+/* TikTok */
+.tiktok .social-icon {
+  background: linear-gradient(135deg, #010101, #333333);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.tiktok .social-icon::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #69C9D0, #EE1D52, #010101);
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.social-name {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream);
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+
+.page-footer {
+  margin-top: 48px;
+  text-align: center;
+  opacity: 0;
+  animation: cardAppear 0.6s ease-out 0.8s forwards;
+}
+
+.footer-ornament {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+  margin: 0 auto 16px;
+}
+
+.footer-text {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--cream);
+  opacity: 0.25;
+  letter-spacing: 0.2em;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse animation for whatsapp cards */
+.whatsapp .card-icon::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 2px solid #25D366;
+  opacity: 0;
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+.whatsapp .card-icon {
+  position: relative;
+}
+
+@keyframes iconPulse {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+
+@media (max-width: 380px) {
+  .container {
+    padding: 36px 16px 32px;
+  }
+
+  .logo-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .link-card {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .social-card {
+    padding: 18px 8px;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 56px 20px 40px;
+  }
+
+  .logo-wrapper {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* ═══════════════════════════════════════
+   SELECTION
+   ═══════════════════════════════════════ */
+::selection {
+  background: var(--gold);
+  color: var(--brown);
+}
+
+::-moz-selection {
+  background: var(--gold);
+  color: var(--brown);
+}
+
+/* ═══════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--brown);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
